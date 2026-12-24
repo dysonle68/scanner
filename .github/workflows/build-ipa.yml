@@ -45,6 +45,7 @@ jobs:
 
       - name: Build unsigned iOS app archive
         run: |
+          set -o pipefail
           mkdir -p build
           xcodebuild archive \
             -project DocLens.xcodeproj \
@@ -56,7 +57,13 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            ${{ steps.args.outputs.extra }}
+            ${{ steps.args.outputs.extra }} 2>&1 | tee build/xcodebuild.log
+
+      - name: Print compiler errors on failure
+        if: failure()
+        run: |
+          echo "=== Compiler / Build Errors ==="
+          grep -nE "error:|BUILD FAILED|ARCHIVE FAILED" build/xcodebuild.log | tail -n 80 || tail -n 80 build/xcodebuild.log
 
       - name: Package DocLens-AltStore.ipa
         run: |
