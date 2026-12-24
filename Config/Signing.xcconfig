@@ -1,0 +1,42 @@
+// =============================================================================
+// DocLens — Central Signing, Versioning & Build-Flag Configuration
+// =============================================================================
+// Edit values below OR create `Config/Signing.local.xcconfig` (gitignored)
+// to override them without modifying tracked project files.
+//
+// Works out of the box with BOTH:
+//   • Free Apple ID / AltStore sideloading (no paid-only entitlements enabled)
+//   • Paid Apple Developer Team / TestFlight distribution
+// =============================================================================
+
+// App identity (change APP_BUNDLE_IDENTIFIER to something unique when signing)
+APP_BUNDLE_IDENTIFIER = com.doclens.scanner
+APP_DISPLAY_NAME = DocLens
+
+// Version numbers (referenced by DocLens/Info.plist)
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// Optional Apple Developer Team ID (leave blank to pick your team in Xcode UI)
+DEVELOPMENT_TEAM =
+
+// Signing defaults (standard automatic signing)
+CODE_SIGN_STYLE = Automatic
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER)
+
+// -----------------------------------------------------------------------------
+// Optional iCloud Drive Sync (requires a PAID Apple Developer account)
+// -----------------------------------------------------------------------------
+// Default: DISABLED so Free Apple ID / AltStore builds compile & install cleanly.
+// To enable iCloud Drive backup for TestFlight / App Store builds, either:
+//   1. Uncomment the two lines inside Config/Signing.local.xcconfig, OR
+//   2. Pass `ENABLE_ICLOUD=YES` to ./scripts/build_ipa.sh testflight --icloud
+//
+// SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) ENABLE_ICLOUD
+// CODE_SIGN_ENTITLEMENTS = DocLens/DocLens-iCloud.entitlements
+// -----------------------------------------------------------------------------
+
+CODE_SIGN_ENTITLEMENTS = DocLens/DocLens.entitlements
+
+// Optional local overrides (ignored if file does not exist)
+#include? "Signing.local.xcconfig"

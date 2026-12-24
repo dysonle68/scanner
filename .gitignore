@@ -1,0 +1,17 @@
+# Local signing overrides (keep personal Team ID / Bundle ID private)
+Config/Signing.local.xcconfig
+
+# Build outputs & exported IPAs
+build/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store

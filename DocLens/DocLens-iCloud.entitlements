@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Opt-in iCloud Drive entitlements (requires a PAID Apple Developer account).
+        Activate by adding these two lines to Config/Signing.local.xcconfig:
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) ENABLE_ICLOUD
+            CODE_SIGN_ENTITLEMENTS = DocLens/DocLens-iCloud.entitlements
+        And enable "iCloud → iCloud Documents" for your App ID in Apple Developer Portal.
+    -->
+    <key>com.apple.developer.icloud-container-identifiers</key>
+    <array>
+        <string>iCloud.$(CFBundleIdentifier)</string>
+    </array>
+    <key>com.apple.developer.icloud-services</key>
+    <array>
+        <string>CloudDocuments</string>
+    </array>
+    <key>com.apple.developer.ubiquity-container-identifiers</key>
+    <array>
+        <string>iCloud.$(CFBundleIdentifier)</string>
+    </array>
+</dict>
+</plist>

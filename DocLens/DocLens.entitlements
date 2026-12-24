@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Default entitlements file: intentionally empty so DocLens builds and signs
+        with standard Free Apple ID provisioning (AltStore / Sideloadly) as well as
+        paid Developer / TestFlight signing with zero paid-only capabilities enabled.
+
+        For optional iCloud Drive backup (paid Apple Developer account), switch
+        CODE_SIGN_ENTITLEMENTS to DocLens/DocLens-iCloud.entitlements and add
+        ENABLE_ICLOUD to SWIFT_ACTIVE_COMPILATION_CONDITIONS in Config/Signing.local.xcconfig.
+    -->
+</dict>
+</plist>

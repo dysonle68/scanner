@@ -1,0 +1,74 @@
+name: Build DocLens IPA (AltStore / Sideloadly)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Optional custom Bundle ID (leave blank for default)"
+        required: false
+        default: ""
+      enable_icloud:
+        description: "Enable optional iCloud Drive sync (paid Apple Developer only)"
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          echo "Available Xcode installations:"
+          ls -d /Applications/Xcode*.app || true
+          xcodebuild -version
+
+      - name: Prepare build arguments
+        id: args
+        run: |
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.bundle_id }}" ]; then
+            EXTRA="$EXTRA APP_BUNDLE_IDENTIFIER=${{ github.event.inputs.bundle_id }}"
+          fi
+          if [ "${{ github.event.inputs.enable_icloud }}" = "true" ]; then
+            EXTRA="$EXTRA SWIFT_ACTIVE_COMPILATION_CONDITIONS=ENABLE_ICLOUD CODE_SIGN_ENTITLEMENTS=DocLens/DocLens-iCloud.entitlements"
+          else
+            EXTRA="$EXTRA CODE_SIGN_ENTITLEMENTS=DocLens/DocLens.entitlements"
+          fi
+          echo "extra=$EXTRA" >> "$GITHUB_OUTPUT"
+
+      - name: Build unsigned iOS app archive
+        run: |
+          mkdir -p build
+          xcodebuild archive \
+            -project DocLens.xcodeproj \
+            -scheme DocLens \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -archivePath build/DocLens.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ${{ steps.args.outputs.extra }}
+
+      - name: Package DocLens-AltStore.ipa
+        run: |
+          mkdir -p build/export/Payload
+          cp -R build/DocLens.xcarchive/Products/Applications/DocLens.app build/export/Payload/
+          cd build/export
+          zip -qry ../DocLens-AltStore.ipa Payload
+          ls -lh ../DocLens-AltStore.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DocLens-AltStore-IPA
+          path: build/DocLens-AltStore.ipa
+          retention-days: 30
